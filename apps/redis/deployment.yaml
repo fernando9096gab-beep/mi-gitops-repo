@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: redis
+  namespace: redis-demo       # tiene que coincidir con el namespace de arriba
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: redis
+  template:
+    metadata:
+      labels:
+        app: redis
+    spec:
+      containers:
+        - name: redis
+          image: redis:7.2-alpine   # imagen oficial de Redis, versión ligera
+          ports:
+            - containerPort: 6379   # puerto estándar de Redis
+          resources:
+            requests:
+              memory: "64Mi"
+              cpu: "100m"           # 100m = 0.1 núcleos de CPU
+            limits:
+              memory: "128Mi"
+              cpu: "200m"
